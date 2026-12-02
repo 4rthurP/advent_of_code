@@ -1,13 +1,18 @@
-import os
 from pathlib import Path
+
 from aoc.core.config import load_config
 
 
 def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tuple[bool, str]:
     year_folder = Path(__file__).parent.parent / str(year) 
-    input_file = year_folder / "inputs" / f"day_{day}.txt"
-    example_input_file = year_folder / "inputs" / f"day_{day}_example.txt"
     puzzle_folder = year_folder / f"day_{day}"
+    input_folder = year_folder / "inputs"
+
+    for f in [puzzle_folder, input_folder]:
+        f.mkdir(parents=True, exist_ok=True)
+
+    input_file = input_folder / f"day_{day}.txt"
+    example_input_file = input_folder / f"day_{day}_example.txt"
 
     if not year_folder.exists():
         return False, "Year folder does not exist."

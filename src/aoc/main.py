@@ -6,7 +6,7 @@ from typing import Annotated
 import typer
 from rich.console import Console
 
-import aoc.services as services
+from aoc import services
 from aoc.core.day import AOCDay
 
 console = Console()
@@ -27,7 +27,7 @@ def solve(
     ] = None,
 ) -> None:
     """Run the given AOC puzzle."""
-    year = year or services.get_config("year")
+    year = year or int(services.get_config("year") or 0)
     aoc = AOCDay(day, year)
     if not aoc.is_ready:
         console.print(f"[red]❌ {aoc.error_msg}[/red]")
@@ -47,7 +47,7 @@ def create(
     ] = None,
 ) -> None:
     """Create the structure for a new AOC puzzle."""
-    year = year or services.get_config("year")
+    year = year or int(services.get_config("year") or 0)
     response, message = services.create_aoc_puzzle(day, year, n_parts)
     if response:
         console.print(f"[green]✅ {message}[/green]")
