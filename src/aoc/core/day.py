@@ -1,6 +1,7 @@
 import importlib
 import inspect
 import os
+from typing import Literal
 
 from rich.console import Console
 
@@ -16,7 +17,7 @@ class AOCDay:
     error_msg: str | None = None
 
     def __init__(self, day: int, year: int | None = None, n_parts: int = 2):
-        self.year = year or os.environ["CURRENT_YEAR"]
+        self.year = year or int(os.environ["CURRENT_YEAR"])
         self.day = day
         self.n_parts = n_parts
         self.is_ready = False
@@ -35,11 +36,16 @@ class AOCDay:
             if not success:
                 # Do not raise an error when further parts are not available as of now
                 if len(self.puzzles) == 0:
-                    self.error(loader_response)
+                    self.error(str(loader_response))
                     return
                 continue
 
-            puzzle_class: AOCPuzzle = loader_response
+            if isinstance(loader_response, str) or not issubclass(
+                loader_response, AOCPuzzle
+            ):
+                raise TypeError("Invalid response format")
+
+            puzzle_class: type[AOCPuzzle] = loader_response
             puzzle = puzzle_class(self.year, self.day, n)
             if not puzzle.has_input:
                 self.error(
@@ -58,6 +64,9 @@ class AOCDay:
         console.print("---------------------------")
         console.print(f"Day {self.day} of {self.year}")
         for puzzle in self.puzzles:
+            if puzzle.is_inactive:
+                continue
+
             console.print(f"Solving part {puzzle.part} of Day {self.day}")
             puzzle.solve_puzzle()
             match puzzle.state:
@@ -95,25 +104,26 @@ class AOCDay:
             console.print(f"[dim]Puzzle solved in {puzzle.timer:.4f}s[/dim]")
         return
 
-    def _load_class(self, part: str) -> tuple[AOCPuzzle, True] | tuple[str, False]:
+    def _load_class(
+        self, part: int
+    ) -> tuple[type[AOCPuzzle], Literal[True]] | tuple[str, Literal[False]]:
         """
-        Dynamically import and return a class if it exists.
+        Dynamically import the puzzle class of a given part.
 
         Args:
-            module_path: The module path (e.g., 'myapp.handlers.user')
-            class_name: The class name to import (e.g., 'UserHandler')
+            part: The part number of the puzzle (e.g., 1 or 2)
 
         Returns:
-            The class if found, None otherwise
+            (puzzle class, True) if found, (error message, False) otherwise
         """
         try:
             # Import the module
             module = importlib.import_module(f"{self.year}.day_{self.day}.part_{part}")
 
-            classes = [
+            classes: list[type[AOCPuzzle]] = [
                 cls
                 for name, cls in inspect.getmembers(module, inspect.isclass)
-                if cls.__module__ == module.__name__
+                if cls.__module__ == module.__name__ and issubclass(cls, AOCPuzzle)
             ]
 
             return classes[0], True
@@ -123,5 +133,5 @@ class AOCDay:
                 f"Class for Day {self.day} part {part} of {self.year} does not exist",
                 False,
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return f"Error importing: {e}", False

@@ -1,5 +1,4 @@
 import logging
-import os
 import time
 from enum import StrEnum
 from pathlib import Path
@@ -23,18 +22,22 @@ class AOCPuzzle:
     error_message: str
     solve_message: str = "Puzzle solved !"
     state: PuzzleState
-    timer: int | None = None
+    timer: float | None = None
     verbose_output: bool = False
     skip_puzzle: bool = False # Activate to only solve the exemple, useful for debugging
     solving_puzzle: bool = False
     solving_example: bool = False
 
+    # Set to true for part 2 while part 1 is being solved
+    # Checked by the caller not here
+    is_inactive: bool = False
+
     # Puzzle answer
-    answer: any | None = None
-    given_answer: any | None = None
+    answer: int | None = None
+    given_answer: int | None = None
     # Example answer
-    example_answer: any | None = None
-    given_example_answer: any | None = None
+    example_answer: int | None = None
+    given_example_answer: int | None = None
 
     def __init__(self, year: int, day: int, part: int):
         self.year = year
@@ -97,7 +100,8 @@ class AOCPuzzle:
 
         return self.state
 
-    def solve(self) -> any:
+    def solve(self) -> any:  # ty: ignore[invalid-type-form]
+        # Implemented by in the puzzle itself
         pass
 
     def check_answer(self):
