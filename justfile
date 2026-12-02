@@ -11,3 +11,8 @@ solve day *args:
 # Set the default year: just year-set 2025
 year-set year:
     {{aoc}} config year -v {{year}}
+
+# Format with ruff and type-check with ty
+check:
+    uv run ruff format
+    uv run ty check

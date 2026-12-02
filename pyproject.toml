@@ -67,4 +67,5 @@ python = ".venv"
 [dependency-groups]
 dev = [
     "ruff>=0.14.7",
+    "ty>=1.0.0",
 ]
