@@ -1,7 +1,7 @@
-from .commons import AOC2025DayX
+from .commons import AOC2026DayX
 
 
-class AOC2026DayXPartX(AOC2025DayX):
+class AOC2026DayXPartX(AOC2026DayX):
     verbose_output = True
     #answer = 0
     example_answer = 0
