@@ -1,6 +1,6 @@
 import math
 
-from .commons import AOC2026Day1
+from .commons import AOC2026Day1  # ty: ignore[import-not-found]
 
 
 class AOC2026Day1Part1(AOC2026Day1):
@@ -24,7 +24,7 @@ class AOC2026Day1Part1(AOC2026Day1):
                 # Append the new id
                 found_ids.append(id)
                 count_ids.append(1)
-        
+
         ###
         # The next part assumes that to make the puzzle solvable, top 4 count (and bellow) is not equal to any other count in the top 3
         # It does, however, handle the top 3 counts (or 2 of them) being the same by testing 'not found_ids[i] in top_ids'
@@ -39,7 +39,7 @@ class AOC2026Day1Part1(AOC2026Day1):
                 if c == t and not found_ids[i] in top_ids:
                     top_ids.append(found_ids[i])
                     break
-                
+
         self.log(top_ids)
 
         return math.prod(top_ids)

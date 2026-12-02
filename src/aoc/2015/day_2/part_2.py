@@ -1,4 +1,4 @@
-from .commons import AOC2025Day2
+from .commons import AOC2025Day2  # ty: ignore[import-not-found]
 
 
 class AOC2025Day2Part2(AOC2025Day2):

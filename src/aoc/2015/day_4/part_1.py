@@ -1,7 +1,7 @@
 import re
 from hashlib import md5
 
-from .commons import AOC2015Day4
+from .commons import AOC2015Day4  # ty: ignore[import-not-found]
 
 
 class AOC2015Day4Part1(AOC2015Day4):

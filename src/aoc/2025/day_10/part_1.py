@@ -1,7 +1,7 @@
 import asyncio
 from itertools import batched, permutations
 
-from .commons import AOC2025Day10, Machine  # ty:ignore[unresolved-import]
+from .commons import AOC2025Day10, Machine  # ty: ignore[import-not-found]
 
 
 class AOC2025Day10Part1(AOC2025Day10):

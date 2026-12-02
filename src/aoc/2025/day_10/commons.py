@@ -2,7 +2,7 @@ import math
 import re
 from itertools import product
 from math import ceil, floor
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from aoc.commons.maths import is_almost_integral
 from aoc.core.puzzle import AOCPuzzle
@@ -12,11 +12,11 @@ if TYPE_CHECKING:
 
 
 class System:
-    system: list[float]
+    system: list[float | int]
     non_leading_zero: int | None
     solution: int | None
 
-    def __init__(self, system: list[float]):
+    def __init__(self, system: list[float | int]):
         self.system = system
         self.solution = None
         self.find_non_leading_zero()
@@ -79,7 +79,7 @@ class System:
             / reference[reference.non_leading_zero]
         )
 
-        for i in range(0, len(reference)):
+        for i in range(len(reference)):
             self[i] -= factor * reference[i]
 
         self.find_non_leading_zero()
@@ -106,8 +106,8 @@ class System:
             return 0
 
         total = self[-1]
-        for variable in free_variables_presses:
-            total -= self[variable] * free_variables_presses[variable]
+        for variable, value in free_variables_presses.items():
+            total -= self[variable] * value
 
         if math.isclose(total, 0, abs_tol=0.01):
             total = 0
@@ -122,8 +122,10 @@ class Light:
     target: list[bool]
     current_state: list[bool]
 
-    def __init__(self, lights_instruction: str):
-        self.n = len(lights_instruction)
+    def __init__(self, lights_instruction: Any):
+        if lights_instruction is None:
+            raise TypeError("Expected light to be a string")
+        self.n = len(str(lights_instruction))
         self.target = [char == "#" for char in lights_instruction]
         self.reset()
 
@@ -188,7 +190,6 @@ class Button:
             raise ValueError(n)
         if self.max_joltage_presses is None or n < self.max_joltage_presses:
             self.max_joltage_presses = n
-        return
 
     def set_min_presses(self, n: int):
         if n <= self.min_joltage_presses:
@@ -200,7 +201,7 @@ class JoltageIndicator:
     n_indicators: int
     jolts_target: list[int]
 
-    def __init__(self, joltage_instructions: str):
+    def __init__(self, joltage_instructions: Any):
         self.jolts_target = [int(jolt) for jolt in joltage_instructions.split(",")]
         self.n_indicators = len(self.jolts_target)
 
@@ -224,10 +225,13 @@ class Machine:
     n_solutions: int = 0
 
     def __init__(self, instructions: str):
-        self.lights = Light(re.search(r"\[([^\]]+)\]", instructions).group(1))  # ty:ignore[possibly-missing-attribute]
-        self.joltage = JoltageIndicator(
-            re.search(r"\{([^}]+)\}", instructions).group(1)  # ty:ignore[possibly-missing-attribute]
-        )
+        lights_pattern = re.search(r"\[([^\]]+)\]", instructions)
+        jolt_pattern = re.search(r"\{([^}]+)\}", instructions)
+        if lights_pattern is None or jolt_pattern is None:
+            raise TypeError("Pattern should not be None.")
+
+        self.lights = Light(lights_pattern.group(1))
+        self.joltage = JoltageIndicator(jolt_pattern.group(1))
 
         self.buttons = []
         for match in re.findall(r"\(([^)]+)\)", instructions):
@@ -263,9 +267,11 @@ class Machine:
         codex = []
         self.debug_systems = []
         # Each joltage level equates to one system of equation for a given joltage counter
-        for i in range(0, self.n_lights):
+        for i in range(self.n_lights):
             # Each system will track if the button triggers the joltage counter or not
-            system = [1 if button.targets(i) else 0 for button in self.buttons]
+            system: list[float | int] = [
+                1 if button.targets(i) else 0 for button in self.buttons
+            ]
             # And the number of times the joltage counter needs to be triggered
             system.append(self.joltage.jolts_target[i])
 
@@ -283,7 +289,7 @@ class Machine:
 
     async def activate_drs(self):
         "Drastik Reduction System - Recursively shapes the matrix toward a row echelon"
-        for row in range(0, len(self.codex)):
+        for row in range(len(self.codex)):
             system = self.codex[row]
             for inner_row in range(row + 1, len(self.codex)):
                 system, new_system = await self._reduce(self.codex[inner_row], system)
@@ -311,7 +317,7 @@ class Machine:
         small_system = system_b
         big_system = system_a
         # Find the system to keep at the top and the one to reduce
-        for col in range(0, len(system_a) - 1):
+        for col in range(len(system_a) - 1):
             if system_a[col] == system_b[col]:
                 continue
             if (
@@ -364,7 +370,7 @@ class Machine:
         "Magic imbused min-maxer - Try to frame the min and max values of each free variables"
         for variable in self.free_variables:
             # Find if this variable is in one of the above systems
-            for i in range(0, min(variable, len(self.codex))):
+            for i in range(min(variable, len(self.codex))):
                 system = self.codex[i]
                 if system.non_leading_zero is None:
                     continue
@@ -406,7 +412,15 @@ class Machine:
     async def solve(self):
         "Duh it solved our problem with the joltage counters"
         if len(self.free_variables) == 0:
-            return round(sum([button.solution for button in self.buttons if button.solution is not None]))
+            return round(
+                sum(
+                    [
+                        button.solution
+                        for button in self.buttons
+                        if button.solution is not None
+                    ]
+                )
+            )
 
         max_joltage = self.joltage.maximum_joltage()
         answer = None
@@ -438,8 +452,7 @@ class Machine:
                 return n_presses
             if answer is None:
                 answer = n_presses
-            if n_presses < answer:
-                answer = n_presses
+            answer = min(answer, n_presses)
 
         return answer
 

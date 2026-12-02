@@ -1,6 +1,6 @@
 import re
 
-from .commons import AOC2025Day11
+from .commons import AOC2025Day11  # ty: ignore[import-not-found]
 
 
 class AOC2025Day11Part1(AOC2025Day11):
@@ -30,4 +30,3 @@ class AOC2025Day11Part1(AOC2025Day11):
             paths_count += self.count_outward_paths(output)
 
         return paths_count
-

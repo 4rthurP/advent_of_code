@@ -1,6 +1,6 @@
 import re
 
-from .commons import AOC2025Day1
+from .commons import AOC2025Day1  # ty: ignore[import-not-found]
 
 
 class AOC2025Day1Part1(AOC2025Day1):

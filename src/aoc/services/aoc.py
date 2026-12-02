@@ -3,8 +3,10 @@ from pathlib import Path
 from aoc.core.config import load_config
 
 
-def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tuple[bool, str]:
-    year_folder = Path(__file__).parent.parent / str(year) 
+def create_aoc_puzzle(
+    day: int, year: int | None = None, parts: int = 2
+) -> tuple[bool, str]:
+    year_folder = Path(__file__).parent.parent / str(year)
     puzzle_folder = year_folder / f"day_{day}"
     input_folder = year_folder / "inputs"
 
@@ -41,12 +43,14 @@ def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tupl
     for part in range(1, parts + 1):
         part_file = puzzle_folder / f"part_{part}.py"
         if part_file.exists():
-            continue # Easily create part one and re-run to create part two
+            continue  # Easily create part one and re-run to create part two
 
         with template_file.open("r") as template:
             template_content = template.read()
 
-        part_content = template_content.replace("DayX", f"Day{day}").replace("PartX", f"Part{part}")
+        part_content = template_content.replace("DayX", f"Day{day}").replace(
+            "PartX", f"Part{part}"
+        )
 
         # Only the first part generated in this run is active right away,
         # the following ones stay inactive until the previous part is solved
@@ -77,6 +81,7 @@ def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tupl
 def set_config(key: str, value: str) -> str | None:
     config = load_config()
     return config.set(key, value)
+
 
 def get_config(key: str) -> str | None:
     config = load_config()

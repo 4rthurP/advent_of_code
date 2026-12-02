@@ -23,7 +23,7 @@ class AOC2025Day5Part1(AOCPuzzle):
                 id_range = clean_line.split("-", 1)
                 valid_ids.append((int(id_range[0]), int(id_range[1])))
                 continue
-            
+
             item_id = int(clean_line)
             for valid_range in valid_ids:
                 if item_id >= valid_range[0] and item_id <= valid_range[1]:

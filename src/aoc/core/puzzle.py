@@ -2,6 +2,7 @@ import logging
 import time
 from enum import StrEnum
 from pathlib import Path
+from typing import Any
 
 from rich.console import Console
 
@@ -24,7 +25,9 @@ class AOCPuzzle:
     state: PuzzleState
     timer: float | None = None
     verbose_output: bool = False
-    skip_puzzle: bool = False # Activate to only solve the exemple, useful for debugging
+    skip_puzzle: bool = (
+        False  # Activate to only solve the exemple, useful for debugging
+    )
     solving_puzzle: bool = False
     solving_example: bool = False
 
@@ -45,11 +48,7 @@ class AOCPuzzle:
         self.part = part
 
         self.input_value = None
-        inputs_folder = (
-            Path(__file__).parent.parent
-            / str(self.year)
-            / "inputs"
-        )
+        inputs_folder = Path(__file__).parent.parent / str(self.year) / "inputs"
         self.input_path = inputs_folder / f"day_{self.day}.txt"
         self.input_example_path = inputs_folder / f"day_{self.day}_example.txt"
 
@@ -65,7 +64,7 @@ class AOCPuzzle:
     @property
     def has_input(self):
         return self.input_path.exists()
-    
+
     def read_input(self):
         return self.input_path.open("r")
 
@@ -87,10 +86,12 @@ class AOCPuzzle:
         # Switch input to solve example if the real answer has not been found yet
         if self.answer is None and self.example_answer is not None:
             self.solving_example = True
-            # Even though the input property could handle the "solving_example" property, 
+            # Even though the input property could handle the "solving_example" property,
             # switching the input path directly allows to use this property directly in the puzzle without having to worry about the switch
-            self.input_path = self.input_example_path 
-            self.input_value = None # Reset the previous value loaded by the puzzle solving
+            self.input_path = self.input_example_path
+            self.input_value = (
+                None  # Reset the previous value loaded by the puzzle solving
+            )
 
             # Solve the puzzle using the example input
             self.given_example_answer = self.solve()
@@ -100,7 +101,7 @@ class AOCPuzzle:
 
         return self.state
 
-    def solve(self) -> any:  # ty: ignore[invalid-type-form]
+    def solve(self) -> Any:
         # Implemented by in the puzzle itself
         pass
 

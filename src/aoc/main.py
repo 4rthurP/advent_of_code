@@ -54,16 +54,13 @@ def create(
     else:
         console.print(f"[red]❌ {message}[/red]")
 
+
 @app.command("config")
 def config(
-    key: Annotated[
-        str, typer.Argument(help="Configuration key to set or get")
-    ],
+    key: Annotated[str, typer.Argument(help="Configuration key to set or get")],
     value: Annotated[
         str | None,
-        typer.Option(
-            "--value", "-v", help="Value to set for the configuration key"
-        ),
+        typer.Option("--value", "-v", help="Value to set for the configuration key"),
     ] = None,
 ) -> None:
     """Get or set configuration values."""
@@ -76,9 +73,11 @@ def config(
     else:
         current_value = services.get_config(key)
         if current_value is not None:
-            console.print(f"[blue]ℹ️ {key} = {current_value}[/blue]")
+            console.print(f"[blue]ℹ {key} = {current_value}[/blue]")  # noqa: RUF001
         else:
             console.print(f"[red]❌ Configuration key '{key}' not found[/red]")
+
+
 @app.callback()
 def main(
     *,

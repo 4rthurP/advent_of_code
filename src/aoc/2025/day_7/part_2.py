@@ -8,8 +8,8 @@ class AOC2025Day7Part2(AOCPuzzle):
 
     def solve(self):
         input = self.input
-        current_line = -1 # Count current line to pass odd ones where nothing happens
-        beams_positions = {} # Keep track of all beams
+        current_line = -1  # Count current line to pass odd ones where nothing happens
+        beams_positions = {}  # Keep track of all beams
 
         for stage in self.read_input():
             current_line += 1

@@ -18,7 +18,7 @@ class Circuit:
         self.z = int(coordinates[2])
 
     def distance(self, other_circuit: Circuit) -> int:
-        return (
+        return int(
             (self.x - other_circuit.x) ** 2
             + (self.y - other_circuit.y) ** 2
             + (self.z - other_circuit.z) ** 2
@@ -40,11 +40,11 @@ class AOC2025Day(AOCPuzzle):
     def find_circuits_distances(
         self,
         circuits: list[Circuit],
-    ) -> tuple[list[int], tuple[Circuit, Circuit]]:
+    ) -> tuple[list[int], dict[int, tuple[Circuit, Circuit]]]:
         distances = []
         circuits_pairs = {}
 
-        for i in range(0, len(circuits)):
+        for i in range(len(circuits)):
             for j in range(i + 1, len(circuits)):
                 distance = circuits[i].distance(circuits[j])
                 distances.append(distance)

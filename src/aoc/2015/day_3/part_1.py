@@ -1,4 +1,4 @@
-from .commons import AOC2015Day3
+from .commons import AOC2015Day3  # ty: ignore[import-not-found]
 
 
 class AOC2015Day3Part1(AOC2015Day3):
@@ -9,13 +9,11 @@ class AOC2015Day3Part1(AOC2015Day3):
         x = 0
         y = 0
 
-        visited_houses = {
-            0: {0: 1}
-        }
+        visited_houses = {0: {0: 1}}
         houses_with_gifts = 1
 
         for char in self.input.strip():
-            match(char):
+            match char:
                 case ">":
                     x += 1
                 case "<":

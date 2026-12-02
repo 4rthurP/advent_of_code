@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Any
 
 import yaml
 from platformdirs import user_config_dir
@@ -10,7 +11,7 @@ class Config(BaseModel):
 
     model_config = ConfigDict(str_max_length=10)
 
-    def set(self, key: str, value: any, save: bool = True):
+    def set(self, key: str, value: Any, save: bool = True):
         try:
             # Cast value to attr type
             attr_type = type(getattr(self, key))
@@ -31,7 +32,7 @@ class Config(BaseModel):
     def save_model(self):
         config_path = Path(user_config_dir("aoc")) / "config.yaml"
         with config_path.open("w") as f:
-            yaml.dump(self.dict(), f, default_flow_style=False)
+            yaml.dump(self.model_dump(), f, default_flow_style=False)
 
 
 def load_config() -> Config:

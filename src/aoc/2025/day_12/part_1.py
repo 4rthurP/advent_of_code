@@ -2,7 +2,7 @@ import re
 import copy
 import time
 
-from .commons import AOC2025Day12
+from .commons import AOC2025Day12  # ty: ignore[import-not-found]
 from functools import cache
 
 
@@ -12,7 +12,6 @@ class Present:
     orientations: set
     line_size: int
     size: int
-
 
     def __init__(self, instruction_set: str):
         instructions = instruction_set.split(":\n")
@@ -29,6 +28,7 @@ class Present:
 
         self.size = sum(self.shape)
 
+
 class Tree:
     width: int
     height: int
@@ -39,7 +39,7 @@ class Tree:
     def __init__(self, santa_letter: str, presents: dict[str, Present]):
         requirements = santa_letter.split(": ")
         area = requirements[0].split("x")
-        self.width = int(area[0]) 
+        self.width = int(area[0])
         self.height = int(area[1])
         self.size = self.width * self.height
 
@@ -65,13 +65,13 @@ class Tree:
             return False
         return True
 
+
 class AOC2025Day12Part1(AOC2025Day12):
     verbose_output = True
     answer = 408
     example_answer = None
 
     def solve(self):
-
         presents = {}
         christmas_trees = []
         for line in self.input.split("\n\n"):
@@ -99,5 +99,7 @@ class AOC2025Day12Part1(AOC2025Day12):
                 stats["big_enough"] += 1
                 answer += 1
                 continue
-        self.log(f"Since there was no processing at all, here are some refreshing stats about these trees : {stats}")
+        self.log(
+            f"Since there was no processing at all, here are some refreshing stats about these trees : {stats}"
+        )
         return answer

@@ -1,4 +1,4 @@
-from .commons import AOC2025Day9, RedTile
+from .commons import AOC2025Day9, RedTile  # ty: ignore[import-not-found]
 
 
 class AOC2025Day9Part1(AOC2025Day9):
@@ -8,10 +8,7 @@ class AOC2025Day9Part1(AOC2025Day9):
 
     def solve(self):
         # Find tiles and map valid positions of the floor
-        self.tiles = [
-            RedTile(position)
-            for position in self.read_input()
-        ]
+        self.tiles = [RedTile(position) for position in self.read_input()]
 
         # Find the biggest valid rectangle
         max_area = 0
@@ -26,8 +23,9 @@ class AOC2025Day9Part1(AOC2025Day9):
                 if area > max_area:
                     best_tiles = (tile_a, tile_b)
                     max_area = area
-        
-        self.log(f"Best combination of tiles found with an area of {max_area}: {best_tiles}.")
+
+        self.log(
+            f"Best combination of tiles found with an area of {max_area}: {best_tiles}."
+        )
 
         return max_area
-    

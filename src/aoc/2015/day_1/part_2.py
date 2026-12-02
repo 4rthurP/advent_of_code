@@ -1,6 +1,6 @@
 import re
 
-from .commons import AOC2025Day1
+from .commons import AOC2025Day1  # ty: ignore[import-not-found]
 
 
 class AOC2025Day1Part1(AOC2025Day1):
@@ -12,7 +12,7 @@ class AOC2025Day1Part1(AOC2025Day1):
         answer = 0
 
         for pos, char in enumerate(input):
-            match(char):
+            match char:
                 case "(":
                     answer += 1
                 case ")":

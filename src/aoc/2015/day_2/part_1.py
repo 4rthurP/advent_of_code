@@ -1,4 +1,4 @@
-from .commons import AOC2025Day2
+from .commons import AOC2025Day2  # ty: ignore[import-not-found]
 
 
 class AOC2025Day2Part1(AOC2025Day2):
@@ -12,7 +12,7 @@ class AOC2025Day2Part1(AOC2025Day2):
             side_2 = 2 * int(w) * int(h)
             side_3 = 2 * int(h) * int(l)
 
-            answer += (side_1 + side_2 + side_3)
+            answer += side_1 + side_2 + side_3
             answer += min(side_1, side_2, side_3) / 2
 
         return int(answer)

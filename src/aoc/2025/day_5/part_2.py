@@ -4,13 +4,13 @@ from aoc.core.puzzle import AOCPuzzle
 
 
 class AOC2025Day5Part2(AOCPuzzle):
-    #verbose_output = True
+    # verbose_output = True
     answer = 348820208020395
     example_answer = 14
 
     def solve(self):
         return self.polars()
-    
+
     def polars(self):
         id_ranges = []
 
@@ -51,7 +51,7 @@ class AOC2025Day5Part2(AOCPuzzle):
         ranges_sizes = valid_ids.with_columns(
             (pl.col("end") - pl.col("start") + 1).alias("n_valid_ids")
         )
-        self.log(ranges_sizes)
+        self.log(str(ranges_sizes))
 
         return ranges_sizes.sum()[0, "n_valid_ids"]
 

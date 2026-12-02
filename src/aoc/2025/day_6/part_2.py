@@ -5,14 +5,14 @@ from aoc.core.puzzle import AOCPuzzle
 
 
 class AOC2025Day6Part2(AOCPuzzle):
-    #verbose_output = True
+    # verbose_output = True
     answer = 10194584711842
     example_answer = 3263827
 
     def solve(self):
         input = self.input
         input_lines = input.split("\n")
-        input_lines.pop() #Remove last trailing space
+        input_lines.pop()  # Remove last trailing space
         operators = input_lines[4]
 
         answer = 0
@@ -28,7 +28,6 @@ class AOC2025Day6Part2(AOCPuzzle):
 
             if current_num == "":
                 continue
-
 
             # First column of each problem contains the operator
             if operators[col] != " ":
