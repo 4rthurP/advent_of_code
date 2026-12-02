@@ -37,6 +37,7 @@ def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tupl
             commons.write(commons_content)
 
     # Copy template for each part
+    is_first_generated = True
     for part in range(1, parts + 1):
         part_file = puzzle_folder / f"part_{part}.py"
         if part_file.exists():
@@ -46,6 +47,16 @@ def create_aoc_puzzle(day: int, year: int | None = None, parts: int = 2) -> tupl
             template_content = template.read()
 
         part_content = template_content.replace("DayX", f"Day{day}").replace("PartX", f"Part{part}")
+
+        # Only the first part generated in this run is active right away,
+        # the following ones stay inactive until the previous part is solved
+        if is_first_generated:
+            part_content = "".join(
+                line
+                for line in part_content.splitlines(keepends=True)
+                if not line.strip().startswith("is_inactive")
+            )
+            is_first_generated = False
 
         with part_file.open("w") as part:
             part.write(part_content)
