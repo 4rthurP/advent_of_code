@@ -50,7 +50,11 @@ class AOCPuzzle:
         self.input_value = None
         inputs_folder = Path(__file__).parent.parent / str(self.year) / "inputs"
         self.input_path = inputs_folder / f"day_{self.day}.txt"
-        self.input_example_path = inputs_folder / f"day_{self.day}_example.txt"
+
+        # if the part as a dedicated example input, use it
+        # otherwise fallback to the generic one
+        part_example_path = inputs_folder / f"day_{self.day}_example_{self.part}.txt"
+        self.input_example_path = part_example_path if part_example_path.exists() else inputs_folder / f"day_{self.day}_example.txt"
 
         self.define_logger()
 
