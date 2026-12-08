@@ -28,6 +28,7 @@ class AOCPuzzle:
     skip_puzzle: bool = (
         False  # Activate to only solve the exemple, useful for debugging
     )
+    skip_example=False
     solving_puzzle: bool = False
     solving_example: bool = False
 
@@ -88,7 +89,7 @@ class AOCPuzzle:
             self.solving_puzzle = False
 
         # Switch input to solve example if the real answer has not been found yet
-        if self.answer is None and self.example_answer is not None:
+        if self.answer is None and self.example_answer is not None and not self.skip_example:
             self.solving_example = True
             # Even though the input property could handle the "solving_example" property,
             # switching the input path directly allows to use this property directly in the puzzle without having to worry about the switch

@@ -55,4 +55,19 @@ class Coord:
             raise ValueError("Referentiel size needs to be known.")
         return Coord(self.x, self.size - 1 - self.y, self.size) 
 
+    def middle_point(self, extremity: Coord):
+        x = self.x - ((self.x - extremity.x)/2)
+        y = self.y - ((self.y - extremity.y)/2)
+
+        i_x = int(x)
+        i_y = int(y)
+        if x != i_x or y != i_y:
+            raise ValueError("Non integral coordinate")
+        return Coord(i_x, i_y)
+
+    def translate(self, by: Coord) -> Coord:
+        return Coord(
+            self.x + by.x,
+            self.y + by.y
+        )
 
